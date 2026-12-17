@@ -97,8 +97,14 @@ FLAG_ATTRS = {"units": "1", "comment": "Indicates whether a value was observed (
 
 
 def flag_and_flatten(stats: pd.DataFrame, was_filled: pd.DataFrame, keep_vars: list[str]) -> pd.DataFrame:
-    """Restrict to `keep_vars`, add a modeled_flag per variable, and flatten
-    the 2-level (variable, stat) columns into single flat names."""
+    """
+    
+    Restrict to `keep_vars`, add a modeled_flag per variable, and flatten
+    the 2-level (variable, stat) columns into single flat names.
+    
+    Returns: A Pandas DataFrame with the keep_vars and flagged with if they are modeled of observed.
+    
+    """
     stats = stats.loc[:, keep_vars].copy()
     for var in keep_vars:
         stats[(var, "modeled_flag")] = was_filled[var].astype(int)
@@ -128,7 +134,9 @@ def merge_ctd_dosta(ctd_flat, dosta_flat):
 
 
 def save_merged_dataset(ds, path):
-    """Write a merged dataset to netCDF, with a couple of dataset-level attrs."""
+    """
+    Write a merged dataset to netCDF, with a couple of dataset-level attrs.
+    """
     ds.attrs.setdefault("source", "OOI GI01SUMO near-surface instrument frame (CTD + DOSTA)")
     ds.attrs.setdefault("processing", "15-minute burst median/MAD; gaps filled with linear trend + harmonic fit")
     ds.to_netcdf(path)
