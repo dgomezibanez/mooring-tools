@@ -82,6 +82,7 @@ VARIABLE_ATTRS = {
     "sea_water_temperature": {"units": "degrees_Celsius", "long_name": "Sea Water Temperature"},
     "sea_water_practical_salinity": {"units": "1", "long_name": "Sea Water Practical Salinity"},
     "sea_water_pressure": {"units": "dbar", "long_name": "Sea Water Pressure"},
+    "sea_water_density": {},
     "oxygen_concentration_corrected": {"units": "umol kg-1", "long_name": "Corrected Dissolved Oxygen Concentration"},
 }
 
